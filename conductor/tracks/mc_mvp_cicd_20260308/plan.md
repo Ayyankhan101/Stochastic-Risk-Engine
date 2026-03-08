@@ -15,21 +15,21 @@
     - [x] Add Sharpe Ratio and other risk metrics.
 - [x] **Task: Conductor - User Manual Verification 'Phase 1: Core Simulation Engine' (Protocol in workflow.md)** a0214a2
 
-## Phase 2: Frontend Dashboard & Visualization
+## Phase 2: Frontend Dashboard & Visualization [checkpoint: f5dff0a]
 
-- [ ] **Task: Setup React (Vite) Frontend**
-    - [ ] Initialize Vite project with TypeScript and TailwindCSS.
-    - [ ] Setup base layout (dark theme) and Recharts.
-- [ ] **Task: Build Confidence Band Chart Component**
-    - [ ] Write Vitest tests for the confidence band chart.
-    - [ ] Implement Recharts LineChart for simulated paths and bands.
-- [ ] **Task: Build Distribution Histogram Component**
-    - [ ] Write Vitest tests for the histogram component.
-    - [ ] Implement Recharts BarChart/Histogram for final returns and VaR markers.
-- [ ] **Task: Build Parameter Control Panel**
-    - [ ] Write unit tests for control states.
-    - [ ] Implement sliders for mu, sigma, and path counts.
-- [ ] **Task: Conductor - User Manual Verification 'Phase 2: Frontend Dashboard & Visualization' (Protocol in workflow.md)**
+- [x] **Task: Setup React (Vite) Frontend** 51c1858
+    - [x] Initialize Vite project with TypeScript and TailwindCSS.
+    - [x] Setup base layout (dark theme) and Recharts.
+- [x] **Task: Build Confidence Band Chart Component** 69680a3
+    - [x] Write Vitest tests for the confidence band chart.
+    - [x] Implement Recharts LineChart for simulated paths and bands.
+- [x] **Task: Build Distribution Histogram Component** a675d59
+    - [x] Write Vitest tests for the histogram component.
+    - [x] Implement Recharts BarChart/Histogram for final returns and VaR markers.
+- [x] **Task: Build Parameter Control Panel** f3bf036
+    - [x] Write unit tests for control states.
+    - [x] Implement sliders for mu, sigma, and path counts.
+- [x] **Task: Conductor - User Manual Verification 'Phase 2: Frontend Dashboard & Visualization' (Protocol in workflow.md)** f5dff0a
 
 ## Phase 3: API Integration & State Management
 
