@@ -17,7 +17,7 @@ export interface SimulationResult {
   };
 }
 
-const API_URL = 'http://localhost:8000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 export async function fetchSimulation(params: SimulationParams): Promise<SimulationResult> {
   const response = await fetch(`${API_URL}/simulate`, {
