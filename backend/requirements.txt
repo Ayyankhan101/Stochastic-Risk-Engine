@@ -1,0 +1,6 @@
+flask
+numpy
+scipy
+flask-cors
+pytest
+pytest-cov
