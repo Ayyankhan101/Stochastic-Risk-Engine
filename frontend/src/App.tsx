@@ -3,7 +3,8 @@ import { LayoutDashboard, TrendingUp, AlertTriangle, Loader2 } from 'lucide-reac
 import ControlPanel from './components/ControlPanel';
 import ConfidenceBandChart from './components/ConfidenceBandChart';
 import DistributionHistogram from './components/DistributionHistogram';
-import { fetchSimulation, SimulationParams, SimulationResult } from './api/simulationApi';
+import { fetchSimulation } from './api/simulationApi';
+import type { SimulationParams, SimulationResult } from './api/simulationApi';
 
 function App() {
   const [config, setConfig] = useState<SimulationParams>({
@@ -12,28 +13,29 @@ function App() {
     sigma: 0.2,
     T: 1.0,
     nPaths: 5000,
+    regime: 'standard',
   });
 
   const [result, setResult] = useState<SimulationResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const runSimulation = async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const data = await fetchSimulation(config);
-        setResult(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An unknown error occurred');
-      } finally {
-        setLoading(false);
-      }
-    };
+  const runSimulation = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await fetchSimulation(config);
+      setResult(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An unknown error occurred');
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  useEffect(() => {
     runSimulation();
-  }, [config]);
+  }, [config.S0, config.nPaths, config.regime]); // Run on structural changes
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 p-6 font-sans">
@@ -47,24 +49,28 @@ function App() {
               Monte Carlo Risk Simulation
             </h1>
             <p className="text-xs text-slate-500 font-medium uppercase tracking-widest mt-1">
-              Data Science Portfolio Project · 2026
+              Live Market Data Engine · 2026
             </p>
           </div>
         </div>
         
-        {loading && (
-          <div className="flex items-center gap-2 px-3 py-1 bg-blue-900/20 rounded-full border border-blue-500/30 text-blue-400">
-            <Loader2 className="w-3 h-3 animate-spin" />
-            <span className="text-[10px] font-bold uppercase tracking-wider">Simulating...</span>
-          </div>
-        )}
-        
-        {!loading && result && (
-          <div className="flex items-center gap-2 px-3 py-1 bg-green-900/20 rounded-full border border-green-500/30 text-green-400">
-            <div className="w-2 h-2 rounded-full bg-green-500" />
-            <span className="text-[10px] font-bold uppercase tracking-wider">Ready</span>
-          </div>
-        )}
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={runSimulation}
+            disabled={loading}
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-blue-900/20"
+          >
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <TrendingUp className="w-4 h-4" />}
+            Run Simulation
+          </button>
+          
+          {!loading && result && (
+            <div className="flex items-center gap-2 px-3 py-2 bg-green-900/20 rounded-xl border border-green-500/30 text-green-400">
+              <div className="w-2 h-2 rounded-full bg-green-500" />
+              <span className="text-[10px] font-bold uppercase tracking-wider">Engine Ready</span>
+            </div>
+          )}
+        </div>
       </header>
 
       {error && (

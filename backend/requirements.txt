@@ -4,3 +4,5 @@ scipy
 flask-cors
 pytest
 pytest-cov
+yfinance
+pandas

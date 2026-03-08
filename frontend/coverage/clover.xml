@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1772978826550" clover="3.2.0">
+  <project timestamp="1772978826551" name="All files">
+    <metrics statements="15" coveredstatements="12" conditionals="6" coveredconditionals="6" methods="9" coveredmethods="6" elements="30" coveredelements="24" complexity="0" loc="15" ncloc="15" packages="2" files="4" classes="4"/>
+    <package name="api">
+      <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+      <file name="simulationApi.ts" path="/home/ayyan/project/Monte_Carlo_algo/frontend/src/api/simulationApi.ts">
+        <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="23" count="2" type="stmt"/>
+        <line num="37" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="38" count="1" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="components">
+      <metrics statements="10" coveredstatements="7" conditionals="4" coveredconditionals="4" methods="8" coveredmethods="5"/>
+      <file name="ConfidenceBandChart.tsx" path="/home/ayyan/project/Monte_Carlo_algo/frontend/src/components/ConfidenceBandChart.tsx">
+        <metrics statements="2" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="1"/>
+        <line num="24" count="2" type="stmt"/>
+        <line num="66" count="0" type="stmt"/>
+      </file>
+      <file name="ControlPanel.tsx" path="/home/ayyan/project/Monte_Carlo_algo/frontend/src/components/ControlPanel.tsx">
+        <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+        <line num="16" count="2" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="24" count="2" type="stmt"/>
+      </file>
+      <file name="DistributionHistogram.tsx" path="/home/ayyan/project/Monte_Carlo_algo/frontend/src/components/DistributionHistogram.tsx">
+        <metrics statements="4" coveredstatements="2" conditionals="4" coveredconditionals="4" methods="4" coveredmethods="2"/>
+        <line num="24" count="2" type="stmt"/>
+        <line num="49" count="0" type="stmt"/>
+        <line num="68" count="0" type="stmt"/>
+        <line num="72" count="6" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>
