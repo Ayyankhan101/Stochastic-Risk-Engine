@@ -31,15 +31,15 @@
     - [x] Implement sliders for mu, sigma, and path counts.
 - [x] **Task: Conductor - User Manual Verification 'Phase 2: Frontend Dashboard & Visualization' (Protocol in workflow.md)** f5dff0a
 
-## Phase 3: API Integration & State Management
+## Phase 3: API Integration & State Management [checkpoint: eb6e104]
 
-- [ ] **Task: Implement Flask API Endpoints**
-    - [ ] Write integration tests for the /simulate endpoint.
-    - [ ] Create API route to handle simulation requests and return JSON data.
-- [ ] **Task: Frontend API & State Integration**
-    - [ ] Write tests for the API client and simulation state.
-    - [ ] Implement data fetching and state updates on parameter changes.
-- [ ] **Task: Conductor - User Manual Verification 'Phase 3: API Integration & State Management' (Protocol in workflow.md)**
+- [x] **Task: Implement Flask API Endpoints** f1436d1
+    - [x] Write integration tests for the /simulate endpoint.
+    - [x] Create API route to handle simulation requests and return JSON data.
+- [x] **Task: Frontend API & State Integration** 462dfd1
+    - [x] Write tests for the API client and simulation state.
+    - [x] Implement data fetching and state updates on parameter changes.
+- [x] **Task: Conductor - User Manual Verification 'Phase 3: API Integration & State Management' (Protocol in workflow.md)** eb6e104
 
 ## Phase 4: CI/CD Pipeline & Deployment
 
