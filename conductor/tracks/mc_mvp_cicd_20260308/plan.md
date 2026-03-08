@@ -1,19 +1,19 @@
 # Implementation Plan: Monte Carlo Risk Simulation Dashboard MVP
 
-## Phase 1: Core Simulation Engine (Backend)
+## Phase 1: Core Simulation Engine (Backend) [checkpoint: a0214a2]
 
-- [ ] **Task: Setup Backend Project Structure**
-    - [ ] Initialize Python environment and Flask project.
-    - [ ] Configure dependencies (NumPy, SciPy, Flask).
-- [ ] **Task: Implement GBM Simulation Engine**
-    - [ ] Write unit tests for Geometric Brownian Motion paths.
-    - [ ] Implement core GBM logic using NumPy.
-    - [ ] Verify 5,000+ path performance and correctness.
-- [ ] **Task: Implement Risk Metrics Calculations**
-    - [ ] Write unit tests for VaR and CVaR calculations.
-    - [ ] Implement VaR (95%/99%) and CVaR logic.
-    - [ ] Add Sharpe Ratio and other risk metrics.
-- [ ] **Task: Conductor - User Manual Verification 'Phase 1: Core Simulation Engine' (Protocol in workflow.md)**
+- [x] **Task: Setup Backend Project Structure** 7724595
+    - [x] Initialize Python environment and Flask project.
+    - [x] Configure dependencies (NumPy, SciPy, Flask).
+- [x] **Task: Implement GBM Simulation Engine** e302cd9
+    - [x] Write unit tests for Geometric Brownian Motion paths.
+    - [x] Implement core GBM logic using NumPy.
+    - [x] Verify 5,000+ path performance and correctness.
+- [x] **Task: Implement Risk Metrics Calculations** 1a98358
+    - [x] Write unit tests for VaR and CVaR calculations.
+    - [x] Implement VaR (95%/99%) and CVaR logic.
+    - [x] Add Sharpe Ratio and other risk metrics.
+- [x] **Task: Conductor - User Manual Verification 'Phase 1: Core Simulation Engine' (Protocol in workflow.md)** a0214a2
 
 ## Phase 2: Frontend Dashboard & Visualization
 
