@@ -1,0 +1,52 @@
+# Implementation Plan: Monte Carlo Risk Simulation Dashboard MVP
+
+## Phase 1: Core Simulation Engine (Backend)
+
+- [ ] **Task: Setup Backend Project Structure**
+    - [ ] Initialize Python environment and Flask project.
+    - [ ] Configure dependencies (NumPy, SciPy, Flask).
+- [ ] **Task: Implement GBM Simulation Engine**
+    - [ ] Write unit tests for Geometric Brownian Motion paths.
+    - [ ] Implement core GBM logic using NumPy.
+    - [ ] Verify 5,000+ path performance and correctness.
+- [ ] **Task: Implement Risk Metrics Calculations**
+    - [ ] Write unit tests for VaR and CVaR calculations.
+    - [ ] Implement VaR (95%/99%) and CVaR logic.
+    - [ ] Add Sharpe Ratio and other risk metrics.
+- [ ] **Task: Conductor - User Manual Verification 'Phase 1: Core Simulation Engine' (Protocol in workflow.md)**
+
+## Phase 2: Frontend Dashboard & Visualization
+
+- [ ] **Task: Setup React (Vite) Frontend**
+    - [ ] Initialize Vite project with TypeScript and TailwindCSS.
+    - [ ] Setup base layout (dark theme) and Recharts.
+- [ ] **Task: Build Confidence Band Chart Component**
+    - [ ] Write Vitest tests for the confidence band chart.
+    - [ ] Implement Recharts LineChart for simulated paths and bands.
+- [ ] **Task: Build Distribution Histogram Component**
+    - [ ] Write Vitest tests for the histogram component.
+    - [ ] Implement Recharts BarChart/Histogram for final returns and VaR markers.
+- [ ] **Task: Build Parameter Control Panel**
+    - [ ] Write unit tests for control states.
+    - [ ] Implement sliders for mu, sigma, and path counts.
+- [ ] **Task: Conductor - User Manual Verification 'Phase 2: Frontend Dashboard & Visualization' (Protocol in workflow.md)**
+
+## Phase 3: API Integration & State Management
+
+- [ ] **Task: Implement Flask API Endpoints**
+    - [ ] Write integration tests for the /simulate endpoint.
+    - [ ] Create API route to handle simulation requests and return JSON data.
+- [ ] **Task: Frontend API & State Integration**
+    - [ ] Write tests for the API client and simulation state.
+    - [ ] Implement data fetching and state updates on parameter changes.
+- [ ] **Task: Conductor - User Manual Verification 'Phase 3: API Integration & State Management' (Protocol in workflow.md)**
+
+## Phase 4: CI/CD Pipeline & Deployment
+
+- [ ] **Task: Configure GitHub Actions**
+    - [ ] Setup workflow for Python (lint, test, coverage).
+    - [ ] Setup workflow for Frontend (build, lint, test).
+- [ ] **Task: Deployment to GitHub Pages**
+    - [ ] Configure `gh-pages` and deployment workflow.
+    - [ ] Verify live site availability.
+- [ ] **Task: Conductor - User Manual Verification 'Phase 4: CI/CD Pipeline & Deployment' (Protocol in workflow.md)**
