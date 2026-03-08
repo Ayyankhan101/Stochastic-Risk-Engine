@@ -41,12 +41,12 @@
     - [x] Implement data fetching and state updates on parameter changes.
 - [x] **Task: Conductor - User Manual Verification 'Phase 3: API Integration & State Management' (Protocol in workflow.md)** eb6e104
 
-## Phase 4: CI/CD Pipeline & Deployment
+## Phase 4: CI/CD Pipeline & Deployment [checkpoint: d72ea3c]
 
-- [ ] **Task: Configure GitHub Actions**
-    - [ ] Setup workflow for Python (lint, test, coverage).
-    - [ ] Setup workflow for Frontend (build, lint, test).
-- [ ] **Task: Deployment to GitHub Pages**
-    - [ ] Configure `gh-pages` and deployment workflow.
-    - [ ] Verify live site availability.
-- [ ] **Task: Conductor - User Manual Verification 'Phase 4: CI/CD Pipeline & Deployment' (Protocol in workflow.md)**
+- [x] **Task: Configure GitHub Actions** f0d9096
+    - [x] Setup workflow for Python (lint, test, coverage).
+    - [x] Setup workflow for Frontend (build, lint, test).
+- [x] **Task: Deployment to GitHub Pages** c1856a4
+    - [x] Configure `gh-pages` and deployment workflow.
+    - [x] Verify live site availability.
+- [x] **Task: Conductor - User Manual Verification 'Phase 4: CI/CD Pipeline & Deployment' (Protocol in workflow.md)** d72ea3c
