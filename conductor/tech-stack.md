@@ -14,5 +14,9 @@
 
 ## Development & Deployment
 - **Vite:** Next-generation frontend tooling for a fast development server and optimized production builds.
-- **Python-dotenv:** For managing environment variables across different development environments.
-- **Gunicorn:** A production-ready WSGI server for deploying the Flask backend.
+- **Vitest & React Testing Library:** Modern testing framework for the React frontend.
+- **Pytest:** Testing framework for the Python backend with coverage reporting.
+- **GitHub Actions:** CI/CD pipeline for automated linting and testing.
+- **gh-pages:** Deployment tool for hosting the frontend on GitHub Pages.
+- **Python-dotenv:** For managing environment variables.
+- **Gunicorn:** A production-ready WSGI server for the Flask backend.

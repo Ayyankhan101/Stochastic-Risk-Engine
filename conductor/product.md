@@ -4,8 +4,8 @@ The user wants to build a Monte Carlo Risk Simulation Dashboard based on the "Mo
 ## Summary from Document
 - **Project Name:** MONTE CARLO RISK SIMULATION DASHBOARD
 - **Core Goal:** A financial risk simulation engine running 5,000+ Monte Carlo paths to calculate Value at Risk (VaR) and Conditional VaR (CVaR) for multi-asset portfolios.
-- **Tech Stack:** React (Frontend) and Python/FastAPI (Backend) with NumPy.
-- **Key Features:** Interactive charts (Recharts), Geometric Brownian Motion sampling, and real-time simulation controls.
+- **Tech Stack:** React (Frontend) and Python/Flask (Backend) with NumPy.
+- **Key Features:** Interactive charts (Recharts), Geometric Brownian Motion sampling, real-time simulation controls, and automated CI/CD pipeline.
 
 # Product Guide: Monte Carlo Risk Simulation Dashboard
 
