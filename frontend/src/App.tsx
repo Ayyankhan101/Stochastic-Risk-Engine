@@ -1,6 +1,40 @@
-import { LayoutDashboard, TrendingUp, AlertTriangle, Settings2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { LayoutDashboard, TrendingUp, AlertTriangle, Loader2 } from 'lucide-react';
+import ControlPanel from './components/ControlPanel';
+import ConfidenceBandChart from './components/ConfidenceBandChart';
+import DistributionHistogram from './components/DistributionHistogram';
+import { fetchSimulation, SimulationParams, SimulationResult } from './api/simulationApi';
 
 function App() {
+  const [config, setConfig] = useState<SimulationParams>({
+    S0: 100,
+    mu: 0.05,
+    sigma: 0.2,
+    T: 1.0,
+    nPaths: 5000,
+  });
+
+  const [result, setResult] = useState<SimulationResult | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const runSimulation = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchSimulation(config);
+        setResult(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'An unknown error occurred');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    runSimulation();
+  }, [config]);
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 p-6 font-sans">
       <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 pb-4 border-b border-slate-800 gap-4">
@@ -17,42 +51,37 @@ function App() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1 bg-slate-900 rounded-full border border-slate-800">
-          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            Phase 2: Frontend Dashboard Initialized
-          </span>
-        </div>
+        
+        {loading && (
+          <div className="flex items-center gap-2 px-3 py-1 bg-blue-900/20 rounded-full border border-blue-500/30 text-blue-400">
+            <Loader2 className="w-3 h-3 animate-spin" />
+            <span className="text-[10px] font-bold uppercase tracking-wider">Simulating...</span>
+          </div>
+        )}
+        
+        {!loading && result && (
+          <div className="flex items-center gap-2 px-3 py-1 bg-green-900/20 rounded-full border border-green-500/30 text-green-400">
+            <div className="w-2 h-2 rounded-full bg-green-500" />
+            <span className="text-[10px] font-bold uppercase tracking-wider">Ready</span>
+          </div>
+        )}
       </header>
 
-      <main className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Sidebar Controls Placeholder */}
-        <aside className="lg:col-span-1 space-y-6">
-          <section className="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 backdrop-blur-sm shadow-xl">
-            <div className="flex items-center gap-2 mb-6 border-b border-slate-800/60 pb-3">
-              <Settings2 className="w-5 h-5 text-blue-400" />
-              <h2 className="font-semibold text-lg text-slate-200">Simulation Controls</h2>
-            </div>
-            
-            <div className="space-y-6 py-4">
-              <div className="text-center py-10 px-4 bg-slate-950/40 rounded-xl border border-dashed border-slate-800">
-                <Settings2 className="w-8 h-8 text-slate-700 mx-auto mb-3" />
-                <p className="text-xs text-slate-500 leading-relaxed font-medium">
-                  Simulation parameters and controls will be implemented in Phase 2.4
-                </p>
-              </div>
-            </div>
-          </section>
+      {error && (
+        <div className="mb-6 p-4 bg-red-900/20 border border-red-500/30 rounded-xl text-red-400 text-sm flex items-center gap-3">
+          <AlertTriangle className="w-5 h-5" />
+          <p><strong>Error:</strong> {error}. Ensure the backend server is running on port 8000.</p>
+        </div>
+      )}
 
-          <section className="bg-gradient-to-br from-blue-900/20 to-indigo-900/20 p-5 rounded-2xl border border-blue-500/20 shadow-lg">
-            <h3 className="text-sm font-bold text-blue-400 uppercase tracking-widest mb-3">Next Milestone</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Implementing the <span className="text-blue-300 font-semibold">Confidence Band Chart</span> using Recharts and Vitest for Phase 2.2.
-            </p>
-          </section>
+      <main className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <aside className="lg:col-span-1">
+          <ControlPanel 
+            config={config} 
+            onUpdate={(newConfig) => setConfig({ ...config, ...newConfig })} 
+          />
         </aside>
 
-        {/* Main Dashboard Area */}
         <section className="lg:col-span-3 space-y-6">
           {/* Key Metrics Overview */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -62,7 +91,9 @@ function App() {
                 <AlertTriangle className="w-4 h-4 text-orange-500/60 group-hover:text-orange-500 transition-colors" />
               </div>
               <div className="flex items-baseline gap-2">
-                <div className="text-3xl font-black text-slate-200">--%</div>
+                <div className="text-3xl font-black text-slate-200">
+                  {result ? (result.metrics.VaR95 * 100).toFixed(2) : '--'}%
+                </div>
                 <span className="text-[10px] text-slate-600 font-bold uppercase">Estimated</span>
               </div>
             </div>
@@ -73,7 +104,9 @@ function App() {
                 <TrendingUp className="w-4 h-4 text-red-500/60 group-hover:text-red-500 transition-colors" />
               </div>
               <div className="flex items-baseline gap-2">
-                <div className="text-3xl font-black text-slate-200">--%</div>
+                <div className="text-3xl font-black text-slate-200">
+                  {result ? (result.metrics.CVaR95 * 100).toFixed(2) : '--'}%
+                </div>
                 <span className="text-[10px] text-slate-600 font-bold uppercase">Calculated</span>
               </div>
             </div>
@@ -84,28 +117,37 @@ function App() {
                 <div className="w-4 h-4 rounded-full bg-blue-500/30 group-hover:bg-blue-500 transition-colors" />
               </div>
               <div className="flex items-baseline gap-2">
-                <div className="text-3xl font-black text-slate-200">--</div>
+                <div className="text-3xl font-black text-slate-200">
+                  {result ? result.metrics.sharpe.toFixed(2) : '--'}
+                </div>
                 <span className="text-[10px] text-slate-600 font-bold uppercase">Risk-Adjusted</span>
               </div>
             </div>
           </div>
 
-          {/* Chart Placeholder Area */}
-          <div className="bg-slate-900/40 rounded-2xl border border-slate-800/60 shadow-2xl h-[500px] flex items-center justify-center relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent opacity-50" />
-            
-            <div className="text-center relative z-10 p-8 max-w-sm">
-              <div className="bg-slate-950 p-4 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6 border border-slate-800 shadow-inner group-hover:scale-110 transition-transform duration-500">
-                <TrendingUp className="w-10 h-10 text-blue-500/20 group-hover:text-blue-500 transition-colors duration-500" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-200 mb-2">Visualization Engine Initialization</h3>
-              <p className="text-slate-500 text-sm leading-relaxed mb-6 italic">
-                The Recharts integration and confidence band visualizations are currently being configured for Phase 2.2.
-              </p>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-950 rounded-lg border border-slate-800 text-[10px] font-bold text-blue-400 uppercase tracking-widest">
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping" />
-                Implementation in Progress
-              </div>
+          {/* Charts Area */}
+          <div className="grid grid-cols-1 gap-6">
+            <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800/60 shadow-2xl h-[450px]">
+              {result ? (
+                <ConfidenceBandChart data={result.paths} />
+              ) : (
+                <div className="h-full flex items-center justify-center text-slate-600 animate-pulse">
+                  Initialising Projection Engine...
+                </div>
+              )}
+            </div>
+
+            <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800/60 shadow-2xl h-[450px]">
+              {result ? (
+                <DistributionHistogram 
+                  data={result.histogram} 
+                  var95={result.metrics.var_threshold} 
+                />
+              ) : (
+                <div className="h-full flex items-center justify-center text-slate-600 animate-pulse">
+                  Initialising Distribution Histogram...
+                </div>
+              )}
             </div>
           </div>
         </section>
